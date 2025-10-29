@@ -15,9 +15,7 @@ spec:
     version: "8.0.12-ubi9"
     security:
       tls:
-        ca: "opsmanager-bundle"
-        certificateKeySecretRef:
-          name: testom-db-cert
+        ca: "mongodb-ca-bundle"
   
 #   # Ops Manager service configuration with TLS
 #   configuration:
@@ -27,7 +25,7 @@ spec:
   # TLS configuration for Ops Manager itself
   security:
     tls:
-      ca: "opsmanager-bundle"
+      ca: "mongodb-ca-bundle"
       secretRef:
         name: testom-cert
   
