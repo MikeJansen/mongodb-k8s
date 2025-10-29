@@ -1,0 +1,24 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: mongodb-root-ca
+    namespace: cert-manager
+spec:
+    secretName: mongodb-root-ca
+    issuerRef:
+        name: self-signed
+        kind: Issuer
+        group: cert-manager.io
+    commonName: mongodb-root-ca
+    isCA: true
+    subject:
+        organizationalUnits:
+            - MongoDB
+    dnsNames:
+        - mongodb-root-ca
+    privateKey:
+        algorithm: RSA
+        size: 2048
+    duration: 87600h # 10 years
+    renewBefore: 8670h # 1 year
+    

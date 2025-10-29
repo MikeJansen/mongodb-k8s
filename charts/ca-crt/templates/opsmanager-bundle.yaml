@@ -1,0 +1,16 @@
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: opsmanager-bundle
+  namespace: cert-manager
+spec:
+  sources:
+  - secret:
+      name: mongodb-root-ca
+      key: ca.crt
+  target:
+    configMap:
+      key: mms-ca.crt
+    namespaceSelector:
+      matchLabels:
+        name: mongodb
