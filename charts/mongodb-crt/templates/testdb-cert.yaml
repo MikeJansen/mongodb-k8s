@@ -1,0 +1,34 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: testdb-cert
+  namespace: mongodb
+spec:
+  secretName: testdb-cert
+  issuerRef:
+    name: mongodb-ca-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+  commonName: testdb
+  subject:
+    organizationalUnits:
+      - MongoDB
+  dnsNames:
+    - testdb
+    - testdb.mongodb
+    - testdb.mongodb.svc
+    - testdb.mongodb.svc.cluster.local
+    - "*.testdb-svc"
+    - "*.testdb-svc.mongodb"
+    - "*.testdb-svc.mongodb.svc"
+    - "*.testdb-svc.mongodb.svc.cluster.local"
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+    - client auth
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  duration: 8760h # 1 year
+  renewBefore: 720h # 30 days

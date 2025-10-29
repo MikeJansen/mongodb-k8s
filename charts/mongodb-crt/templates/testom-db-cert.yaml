@@ -1,0 +1,27 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: testom-db-cert
+  namespace: mongodb
+spec:
+  secretName: testom-db-cert
+  issuerRef:
+    name: mongodb-ca-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+  commonName: testom-db
+  subject:
+    organizationalUnits:
+      - MongoDB OpsManager AppDB
+  dnsNames:
+    - testom-db-0.testom-db-svc.mongodb.svc.cluster.local
+    - testom-db-1.testom-db-svc.mongodb.svc.cluster.local
+    - testom-db-2.testom-db-svc.mongodb.svc.cluster.local
+  usages:
+    - server auth
+    - client auth
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  duration: 8760h # 1 year
+  renewBefore: 720h # 30 days

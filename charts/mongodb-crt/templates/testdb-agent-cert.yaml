@@ -1,0 +1,25 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: testdb-agent-cert
+  namespace: mongodb
+spec:
+  secretName: testdb-agent-cert
+  issuerRef:
+    name: mongodb-ca-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io
+  commonName: testdb-agent
+  subject:
+    organizationalUnits:
+      - MongoDB Agent
+  dnsNames:
+    - testdb-agent
+  usages:
+    - server auth
+    - client auth
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  duration: 8760h # 1 year
+  renewBefore: 720h # 30 days
