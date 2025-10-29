@@ -29,3 +29,14 @@ helm upgrade trust-manager oci://quay.io/jetstack/charts/trust-manager \
   --namespace cert-manager \
   --wait
 
+helm install ca-crt ./charts/ca-crt \
+  --namespace cert-manager \
+  --wait
+
+helm install mongodb-crt ./charts/mongodb-crt \
+  --namespace mongodb \
+  --wait
+
+helm install ops-manager ./charts/ops-manager \
+  --namespace mongodb \
+  --wait
