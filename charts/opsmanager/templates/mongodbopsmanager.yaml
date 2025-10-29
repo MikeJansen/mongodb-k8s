@@ -1,0 +1,60 @@
+apiVersion: mongodb.com/v1
+kind: MongoDBOpsManager
+metadata:
+  name: testom
+  namespace: mongodb
+spec:
+  replicas: 1
+  version: "8.0.14"
+  adminCredentials: testom-admin-secret
+  
+  # Application Database configuration with TLS
+  applicationDatabase:
+    topology: SingleCluster
+    members: 3
+    version: "8.0.12-ubi9"
+    security:
+      tls:
+        ca: "opsmanager-bundle"
+        certificateKeySecretRef:
+          name: testom-db-cert
+  
+#   # Ops Manager service configuration with TLS
+#   configuration:
+#     mms.centralUrl: "https://testom-svc.mongodb.svc.cluster.local:8443"
+#     automation.versions.source: "mongodb"
+  
+  # TLS configuration for Ops Manager itself
+  security:
+    tls:
+      ca: "opsmanager-bundle"
+      secretRef:
+        name: testom-cert
+  
+  # External connectivity
+  externalConnectivity:
+    type: "LoadBalancer"
+    port: 8443
+  
+#   # Resources
+#   statefulSet:
+#     spec:
+#       template:
+#         spec:
+#           containers:
+#           - name: mongodb-ops-manager
+#             resources:
+#               limits:
+#                 cpu: "2"
+#                 memory: "4Gi"
+#               requests:
+#                 cpu: "1"
+#                 memory: "2Gi"
+#             startupProbe:
+#               httpGet:
+#                 path: /monitor/health
+#                 port: 8080
+#               initialDelaySeconds: 1
+#               periodSeconds: 30
+#               failureThreshold: 40
+#               timeoutSeconds: 10
