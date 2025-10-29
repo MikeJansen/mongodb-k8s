@@ -3,11 +3,16 @@ kind: Bundle
 metadata:
   name: opsmanager-bundle
   namespace: cert-manager
+  annotations:
+    "helm.sh/hook-weight": "10"
 spec:
   sources:
   - secret:
       name: mongodb-root-ca
       key: ca.crt
+  - configMap:
+      name: download-bundle
+      key: mms-ca.crt
   target:
     configMap:
       key: mms-ca.crt
