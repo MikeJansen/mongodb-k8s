@@ -15,7 +15,7 @@ spec:
       key: mms-ca.crt
   target:
     configMap:
-      key: ca-pem
+      key: mms-ca.crt
     namespaceSelector:
       matchLabels:
         name: mongodb
