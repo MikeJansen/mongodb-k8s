@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: letsencrypt-dns01
+  namespace: cert-manager
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation
+    "helm.sh/hook-weight": "0"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: route53-credentials-secret
+  namespace: cert-manager
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation
+    "helm.sh/hook-weight": "1"
+data:
+  access-key-id: {{ .Values.route53.accessKeyId | b64enc }}
+  secret-access-key: {{ .Values.route53.secretAccessKey | b64enc }}
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: mongodb-ca-issuer
+spec:
+  acme:
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    email: {{ .Values.email }}
+    profile: tlsserver
+    privateKeySecretRef:
+      name: letsencrypt-staging
+    solvers:
+    - dns01:
+        route53:
+          hostedZoneID: {{ .Values.route53.hostedZoneID }}
+          region: us-east-1
+          role: {{ .Values.route53.roleARN }}
+          accessKeyIDSecretRef:
+            name: route53-credentials-secret
+            key: access-key-id
+          secretAccessKeySecretRef:
+            name: route53-credentials-secret
+            key: secret-access-key
