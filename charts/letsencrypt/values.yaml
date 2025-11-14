@@ -1,6 +1,8 @@
+# Copy this to values.local.yaml (not version controlled) and fill in your details
 email: user@example.com
 zoneName: example.com
 route53:
+  region: us-east-1
   accessKeyId: YOUR_AWS_ACCESS_KEY_ID
   secretAccessKey: YOUR_AWS_SECRET_ACCESS_KEY
   roleARN: arn:aws:iam::123456789012:role/your-role-name

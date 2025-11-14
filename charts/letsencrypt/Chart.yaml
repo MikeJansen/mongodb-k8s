@@ -1,6 +1,6 @@
 apiVersion: v2
-name: mongodb-crt
-description: Create MongoDB and OpsManager certificates from CA issuer
+name: mongodb-letsencrypt
+description: Let's Encrypt integration for MongoDB deployments
 type: application
 version: 0.1.0
 appVersion: "1.0.0"
